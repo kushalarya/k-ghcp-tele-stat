@@ -1,0 +1,74 @@
+{
+  "name": "k-ghcp-tele-stat",
+  "displayName": "GHCP Telemetry Status",
+  "description": "Shows VS Code telemetry status with activity view indicator, badge, and status bar updates.",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.105.0"
+  },
+  "publisher": "KushalArya",
+  "license": "MIT",
+  "keywords": [
+    "telemetry",
+    "status",
+    "activitybar",
+    "vscode"
+  ],
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "k-ghcp-tele-stat-container",
+          "title": "Telemetry",
+          "icon": "media/activity-empty-circle.svg"
+        }
+      ]
+    },
+    "views": {
+      "k-ghcp-tele-stat-container": [
+        {
+          "id": "k-ghcp-tele-stat-telemetryView",
+          "name": "Telemetry Status",
+          "icon": "media/activity-empty-circle.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "k-ghcp-tele-stat.openTelemetrySetting",
+        "title": "Open Telemetry Setting",
+        "category": "GHCP Telemetry Status"
+      },
+      {
+        "command": "k-ghcp-tele-stat.fixTelemetry",
+        "title": "Fix Telemetry (Set to All)",
+        "category": "GHCP Telemetry Status"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.105.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.56.1",
+    "eslint": "^9.39.3",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
