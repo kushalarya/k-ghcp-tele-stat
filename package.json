@@ -8,6 +8,10 @@
   },
   "publisher": "KushalArya",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kushalarya/k-ghcp-tele-stat"
+  },
   "keywords": [
     "telemetry",
     "status",
